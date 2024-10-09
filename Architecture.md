@@ -7,7 +7,7 @@
 - data
   - data-sources\
     Local data source\
-    Remote data source\
+    Remote data source
   - models\
     watermelon database models
   - schemas
