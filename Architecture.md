@@ -20,8 +20,8 @@
     Interfaces of repositories
     repositories should return entities
   - use-cases
-- di
-  container
+- di\
+  container\
   hook
 
   
