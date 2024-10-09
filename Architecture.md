@@ -1,21 +1,27 @@
 # Folder Structure
 - app\
   expo routes
+- components
+- hooks
+- test
 - data
-  - data-source\
+  - data-sources\
     Local data source\
     Remote data source\
-  - model\
+  - models\
     watermelon database models
-  - schema
+  - schemas
     database schemas
-  - repository\
+  - repositories\
     Implementations of repository interfaces from the domain layer
 - domain
-  - entity
-  - repository\
+  - entities
+  - repositories\
     Interfaces of repositories
     repositories should return entities
-  - use-case
-- presentation
+  - use-cases
+- di
+  container
+  hook
+
   
