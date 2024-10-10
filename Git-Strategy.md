@@ -1,4 +1,4 @@
-# Commit lint
+## Commit message
 - feat: 
 - fix: 
 - docs: 
