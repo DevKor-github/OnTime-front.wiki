@@ -4,7 +4,7 @@
 
 ### Default
 <pre>
-<b><a href="#types">&lt;type&gt;</a></b></font>: <b><a href="#description">&lt;description&gt;</a></b>
+<b><a href="#types">&lt;type&gt;</a></b></font>(<b><a href="#scopes">&lt;optional scope&gt;</a></b>): <b><a href="#description">&lt;description&gt;</a></b>
 <sub>empty separator line</sub>
 <b><a href="#body">&lt;optional body&gt;</a></b>
 <sub>empty separator line</sub>
@@ -15,11 +15,13 @@
 * API relevant changes
     * `feat` Commits, that add or remove a new feature
     * `fix` Commits, that fixes a bug
-* `refactor` Commits, that rewrite/restructure your code, however, do not change any API behavior
+* `refactor` Commits, that rewrite/restructure your code, however, does not change any API behavior
+    * `perf` Commits are special `refactor` commits, that improve performance
 * `style` Commits, that do not affect the meaning (white-space, formatting, missing semi-colons, etc)
 * `test` Commits, that add missing tests or correct existing tests
 * `docs` Commits, that affect documentation only
-* `ci` Commits affect build components like build tool, ci pipeline, dependencies, project version, ...
+* `build` Commits affect build components like build tool, ci pipeline, dependencies, project version, ...
+* `ops` Commits affect operational components like infrastructure, deployment, backup, recovery, ...
 * `chore` Miscellaneous commits e.g. modifying `.gitignore`
 
 ### Scopes
@@ -27,6 +29,10 @@ The `scope` provides additional contextual information.
 * Is an **optional** part of the format
 * Allowed Scopes depends on the specific project
 * Don't use issue identifiers as scopes
+
+### Breaking Changes Indicator
+Breaking changes should be indicated by an `!` before the `:` in the subject line e.g. `feat(api)!: remove status endpoint`
+* Is an **optional** part of the format
 
 ### Description
 The `description` contains a concise description of the change.
@@ -54,6 +60,9 @@ The `footer` should contain any information about **Breaking Changes** and is al
   feat: add email notifications on new direct messages
   ```
 * ```
+  feat(shopping cart): add the amazing button
+  ```
+* ```
   feat!: remove ticket list endpoint
 
   refers to JIRA-1337
@@ -61,15 +70,24 @@ The `footer` should contain any information about **Breaking Changes** and is al
   BREAKING CHANGES: ticket endpoints no longer support listing all entities.
   ```
 * ```
-  fix: prevent ordering an empty shopping cart
+  fix(shopping-cart): prevent ordering an empty shopping cart
   ```
 * ```
-  fix: fix the wrong calculation of the request body checksum
+  fix(api): fix the wrong calculation of the request body checksum
   ```
 * ```
   fix: add a missing parameter to a service call
 
   The error occurred because of <reasons>.
+  ```
+* ```
+  perf: decrease memory footprint to determine uniqe visitors by using HyperLogLog
+  ```
+* ```
+  build: update dependencies
+  ```
+* ```
+  build(release): bump version to 1.0.0
   ```
 * ```
   refactor: Implement Fibonacci number calculation as recursion
