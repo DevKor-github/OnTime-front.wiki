@@ -8,4 +8,4 @@
 - ci:
 - test:
 
-## Git Stragety
+## Git Strategy
