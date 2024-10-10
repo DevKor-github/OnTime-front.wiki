@@ -1,4 +1,4 @@
-## Commit message
+## Commit Message
 - feat: 
 - fix: 
 - docs: 
@@ -7,3 +7,5 @@
 - refactor:
 - ci:
 - test:
+
+## Git Stragety
