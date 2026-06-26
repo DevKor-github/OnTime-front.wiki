@@ -40,10 +40,10 @@ flutter build appbundle --release
 - For local Android release builds, provide the signing, Firebase, `ENV`, and
   `REST_API_URL` inputs documented in `docs/Android-Release-Configuration.md`
   and `docs/Android-Release-Signing.md`.
-- For CI Play uploads, use the `Android Play Internal Deploy` workflow from
-  `main`; it runs package install, code generation, generated-file drift
-  checking, analysis, tests, AAB build, artifact upload, and internal testing
-  draft upload.
+- For CI Play uploads, dispatch the `Android Play Internal Deploy` workflow
+  from `main` with an explicit `android_version_code`; it runs package install,
+  code generation, generated-file drift checking, analysis, tests, AAB build,
+  artifact upload, and internal testing draft upload.
 - Record any command failure with the failing command, environment, and owner
   before release approval.
 
@@ -60,10 +60,11 @@ flutter build appbundle --release
   with checked-in Flutter build suffix `+1`.
 - Keep the public version name manual in `pubspec.yaml`.
 - For Android Play deploys, CI derives `versionName` from `pubspec.yaml` and
-  uses `github.run_number` as the generated `versionCode`; do not open PRs only
-  to bump the checked-in build suffix.
-- When uploading manually, choose an Android `versionCode` greater than every
-  previously uploaded Play build for `club.devkor.ontime`.
+  uses the manual `android_version_code` workflow input as `versionCode`; do
+  not open PRs only to bump the checked-in build suffix.
+- Choose an Android `versionCode` greater than every previously uploaded Play
+  build for `club.devkor.ontime`, including builds on internal, closed, and
+  production tracks.
 
 ## Generated Files And Dependencies
 
@@ -99,11 +100,10 @@ flutter build appbundle --release
 - Review launcher icons in `android/app/src/main/res/mipmap-*`.
 - Review `docs/Android-Manifest-Permissions.md` and confirm app-owned release
   manifest permissions are still limited to user-facing notification, exact
-  alarm, full-screen alarm, boot restore, and vibration behavior.
-- Before Play submission, follow
-  `docs/Google-Play-Full-Screen-Intent-Declaration.md` for the
-  `USE_FULL_SCREEN_INTENT` declaration text, reviewer evidence, and manual QA
-  checklist.
+  alarm, boot restore, and vibration behavior.
+- Before Play submission, confirm
+  `docs/Google-Play-Full-Screen-Intent-Declaration.md` remains a removal and
+  remediation note, not a declaration to submit.
 - Run Android alarm and notification device QA with
   `docs/Android-Alarm-Notification-QA.md` before closing release issue #457.
 - Provide release signing through one of the following secret-free paths:
@@ -196,7 +196,7 @@ disclosures before submission when any release change adds, removes, or changes:
   other third party.
 - Authentication, account deletion, sign-out, data export, retention, or backend
   deletion behavior.
-- Notification, exact alarm, full-screen intent, boot restore, background
+- Notification, exact alarm, boot restore, background
   execution, location, photos, contacts, camera, microphone, health, finance, or
   other permission-sensitive behavior.
 - Store listing claims about privacy, security, notifications, alarms, account
@@ -208,6 +208,11 @@ disclosures before submission when any release change adds, removes, or changes:
 If any trigger applies, block release approval until the release owner records
 which privacy policy section, Play Data safety answer, Play declaration, or
 store listing field was reviewed or changed.
+
+For any release that enables Firebase Analytics or Help Improve OnTime, also
+confirm the Firebase console settings, optional exports, analytics provider
+handling, account deletion retention behavior, and opt-out behavior documented
+in `docs/Google-Play-Data-Safety.md` and `docs/Privacy-Policy-Draft.md`.
 
 ## Content Category And UGC
 
@@ -253,8 +258,8 @@ store listing field was reviewed or changed.
   privacy policy link.
 - Test notification permission granted and denied states.
 - Test exact alarm permission granted and denied states.
-- Test alarm firing, full-screen alarm UI, fallback notification behavior, and
-  cancellation.
+- Test alarm firing, tap-through alarm notification behavior, fallback
+  notification behavior, and cancellation.
 - Test boot restore behavior after device restart where practical.
 - Test account deletion end to end with a release test account.
 - Record device model, Android version, app version, build number, API
